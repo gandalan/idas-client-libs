@@ -341,17 +341,17 @@ label.filter-aktiv:has(.checkbox, .toggle),
   border-radius: var(--radius-field);
 }
 
-/* Drawer (SidePanel), DesignGuide „Erfassen und Bearbeiten": beginnt unter
-   der Titelleiste der Shell (--shell-titlebar-height erbt bis ins Shadow
-   DOM). Breit (ab 40rem) rechts bündig, 35rem breit, 16 px Abstand oben und
-   unten, links gerundet; schmal als Blatt von unten, höchstens 80 % hoch.
-   Maße und Rundungen setzt SidePanel.svelte per Klassen, hier Lage und
-   Bewegung. Der Schleier liegt auf dem <dialog> und beginnt deshalb wie
-   verlangt erst an der Unterkante des Shell-Headers – nicht über den ganzen
-   Viewport ziehen. */
+/* Drawer (SidePanel), DesignGuide „Erfassen und Bearbeiten": das Panel
+   beginnt unter der Titelleiste der Shell (--shell-titlebar-height erbt bis
+   ins Shadow DOM). Breit (ab 40rem) rechts bündig, 35rem breit, 16 px Abstand
+   oben und unten, links gerundet; schmal als Blatt von unten, höchstens 80 %
+   hoch. Maße und Rundungen setzt SidePanel.svelte per Klassen, hier Lage und
+   Bewegung. Der Schleier liegt auf dem <dialog> und deckt den ganzen
+   Viewport samt Shell-Header wie bei jedem anderen Dialog (DesignGuide) –
+   deshalb hält ein Innenabstand das Panel unter der Titelleiste, nicht ein
+   verkürztes <dialog>. */
 .modal.side-panel {
-  top: var(--shell-titlebar-height, 0px);
-  height: auto;
+  padding-top: var(--shell-titlebar-height, 0px);
 }
 .modal.side-panel > .modal-box {
   height: 100%;
