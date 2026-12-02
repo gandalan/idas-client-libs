@@ -20,7 +20,8 @@
      *   nicht selbst, sondern rufen diese Funktion — der Aufrufer kann z. B.
      *   erst nachfragen und setzt dann selbst `open = false`.
      *
-     * Lage unter der Titelleiste der Shell (`--shell-titlebar-height`) und
+     * Lage unter der Titelleiste der Shell (`--shell-titlebar-height`, Schleier
+     * über dem ganzen Viewport) und
      * Fly-in: Klasse `side-panel` in app.css. `font-sans` wie EditDialog: die
      * Schrift nicht aus dem Mount-Kontext erben.
      *
