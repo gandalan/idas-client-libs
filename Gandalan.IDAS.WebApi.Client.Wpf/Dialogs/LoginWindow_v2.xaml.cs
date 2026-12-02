@@ -53,8 +53,6 @@ public partial class LoginWindow_v2 : Window
 
         if (settings != null && await TestConnection(settings))
         {
-            _webApiSettings.CopyToThis(settings);
-
             if (IsLoaded && IsVisible)
             {
                 DialogResult = true;
@@ -84,10 +82,6 @@ public partial class LoginWindow_v2 : Window
     {
         _viewModel.LoginInProgress = true;
         _viewModel.StatusText = null;
-        var userAgent = _webApiSettings.UserAgent;
-        // reflect change to env as from selected dropdown
-        _webApiSettings.CopyToThis(_viewModel.ServerEnvironment);
-        _webApiSettings.UserAgent = userAgent;
         _webApiSettings.UserName = _viewModel.UserName?.Trim().ToLower();
         _webApiSettings.Passwort = passwordBox.Password;
         _webApiSettings.AuthToken = null;
@@ -216,7 +210,7 @@ public partial class LoginWindow_v2 : Window
         var pwVergessenDialog = new PasswordResetDialog
         {
             Email = _viewModel.UserName,
-            Settings = _viewModel.ServerEnvironment,
+            Settings = _webApiSettings,
             Owner = Application.Current?.MainWindow,
         };
         pwVergessenDialog.ShowDialog();
@@ -226,7 +220,7 @@ public partial class LoginWindow_v2 : Window
     {
         var setupDialog = new SetupDialog
         {
-            Settings = _viewModel.ServerEnvironment,
+            Settings = _webApiSettings,
             Owner = Application.Current?.MainWindow,
         };
         setupDialog.ShowDialog();
@@ -234,11 +228,6 @@ public partial class LoginWindow_v2 : Window
 
     private void Window_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key.Equals(Key.E) && Keyboard.Modifiers.HasFlag(ModifierKeys.Control) && _viewModel != null)
-        {
-            _viewModel.ShowServerSelection = !_viewModel.ShowServerSelection;
-        }
-
         if (Keyboard.IsKeyToggled(Key.CapsLock) || !Keyboard.IsKeyToggled(Key.NumLock))
         {
             _viewModel.ShowPasswordInputWarning = true;

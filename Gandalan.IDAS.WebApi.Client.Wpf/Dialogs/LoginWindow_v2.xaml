@@ -3,14 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:controls="clr-namespace:Gandalan.IDAS.WebApi.Client.Wpf.Controls"
         mc:Ignorable="d"
         Title="Neher Cloud - Anmeldung" Height="650" Width="500"
         WindowStartupLocation="CenterOwner" SizeToContent="Height" ResizeMode="NoResize" Topmost="True" KeyDown="Window_KeyDown">
     <Window.Resources>
         <ResourceDictionary>
             <BooleanToVisibilityConverter x:Key="BoolToVis" />
-            <controls:BoolInvertConverter x:Key="InvertBool" />
 
             <Style x:Key="ContextButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                 <Setter Property="Height" Value="30" />
@@ -68,22 +66,13 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Label Visibility="{Binding ShowServerSelection, Converter={StaticResource BoolToVis}}" Grid.Column="0" Grid.Row="1" Content="Environment:" VerticalAlignment="Center"></Label>
-                <DockPanel  Grid.Column="1" Grid.Row="1" Visibility="{Binding ShowServerSelection, Converter={StaticResource BoolToVis}}" >
-                    <CheckBox IsChecked="{Binding EnvAlsDefault, Mode=TwoWay}" DockPanel.Dock="Right" Content="Als Standard setzen" VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="5,5,10,5" Padding="2"/>
-                    <ComboBox SelectedItem="{Binding ServerEnvironment, Mode=TwoWay}" ItemsSource="{Binding AlleEnvironments}" DisplayMemberPath="FriendlyName" IsSynchronizedWithCurrentItem="True" Margin="5" Padding="5"/>
-                </DockPanel>
+                <Label Grid.Column="0" Grid.Row="0" Content="Benutzername:" VerticalAlignment="Center" ></Label>
+                <TextBox Name="userNameTextBox" Grid.Column="1" Grid.Row="0" Text="{Binding UserName}" Margin="5" Padding="5"/>
 
-                <Label Grid.Column="0" Grid.Row="2" Content="Benutzername:" VerticalAlignment="Center" ></Label>
-                <TextBox Name="userNameTextBox" Grid.Column="1" Grid.Row="2" Text="{Binding UserName}" Margin="5" Padding="5"/>
-
-                <Label Grid.Column="0" Grid.Row="3" Content="Passwort:" VerticalAlignment="Center"></Label>
-                <Grid Grid.Column="1" Grid.Row="3" >
+                <Label Grid.Column="0" Grid.Row="1" Content="Passwort:" VerticalAlignment="Center"></Label>
+                <Grid Grid.Column="1" Grid.Row="1" >
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -100,9 +89,9 @@
                     <TextBlock Grid.Row="1" Margin="5,0,0,0" Text="{Binding PasswordInputWarning}" Foreground="Orange" d:Text="Feststelltaste ist aktiviert."/>
                 </Grid>
 
-                <CheckBox x:Name="checkBoxAuthToken" IsChecked="{Binding SaveCredentials}" Grid.Column="1" Grid.Row="4" Content="Anmeldung merken" VerticalContentAlignment="Center" Margin="5,5,10,5" Padding="2"/>
+                <CheckBox x:Name="checkBoxAuthToken" IsChecked="{Binding SaveCredentials}" Grid.Column="1" Grid.Row="2" Content="Anmeldung merken" VerticalContentAlignment="Center" Margin="5,5,10,5" Padding="2"/>
 
-                <Grid Grid.Column="1" Grid.Row="5" Margin="0,10,0,0">
+                <Grid Grid.Column="1" Grid.Row="3" Margin="0,10,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
@@ -129,6 +118,6 @@
                 <TextBlock VerticalAlignment="Center" Margin="15,0,0,0">Anderen Benutzer verwenden</TextBlock>
             </StackPanel>
         </Button>
-        <Label Margin="40, 0" FlowDirection="RightToLeft" Visibility="{Binding ShowServerSelection, Converter={StaticResource InvertBool}}" Content="{Binding ServerEnvironment.FriendlyName, Mode=OneWay, StringFormat=Umgebung: {0}}" />
+        <Label Margin="40, 0" FlowDirection="RightToLeft" Content="{Binding EnvironmentName, Mode=OneWay, StringFormat=Umgebung: {0}}" />
     </StackPanel>
 </Window>

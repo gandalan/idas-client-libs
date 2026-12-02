@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using Gandalan.IDAS.Client.Contracts.Contracts;
-using Gandalan.IDAS.WebApi.Client.Settings;
 
 namespace Gandalan.IDAS.WebApi.Client.Wpf.Dialogs;
 
@@ -13,9 +12,7 @@ public class LoginWindowViewModel_v2 : INotifyPropertyChanged
 
     public string Title => "Neher Cloud - Anmeldung";
     public bool LoginInProgress { get; set; }
-    public bool ShowServerSelection { get; set; }
-
-    public bool EnvAlsDefault { get; set; }
+    public string EnvironmentName { get; }
 
     public string Url { get; set; }
     public string UserName { get; set; }
@@ -23,8 +20,6 @@ public class LoginWindowViewModel_v2 : INotifyPropertyChanged
 
     public bool SaveCredentials { get; set; } = true;
 
-    public IEnumerable<IWebApiConfig> AlleEnvironments { get; private set; }
-    public IWebApiConfig ServerEnvironment { get; set; }
     public IEnumerable<IWebApiConfig> LoggedInEnvironments { get; set; }
 
     public bool ShowLoggedInEnvironments { get; set; }
@@ -39,14 +34,10 @@ public class LoginWindowViewModel_v2 : INotifyPropertyChanged
 
     public LoginWindowViewModel_v2(IWebApiConfig webApiSettings)
     {
-        AlleEnvironments = WebApiConfigurations.GetAll();
-        LoggedInEnvironments = AlleEnvironments.Where(e => e.AuthToken != null && e.AuthToken.Token != Guid.Empty);
+        EnvironmentName = webApiSettings.FriendlyName;
+        LoggedInEnvironments = new[] { webApiSettings }
+            .Where(e => e.AuthToken != null && e.AuthToken.Token != Guid.Empty)
+            .ToArray();
         ShowLoggedInEnvironments = LoggedInEnvironments.Any();
-        ServerEnvironment = AlleEnvironments.FirstOrDefault(e =>
-            e.FriendlyName.Equals(webApiSettings.FriendlyName, StringComparison.InvariantCultureIgnoreCase));
-
-#if DEBUG
-        ShowServerSelection = true;
-#endif
     }
 }

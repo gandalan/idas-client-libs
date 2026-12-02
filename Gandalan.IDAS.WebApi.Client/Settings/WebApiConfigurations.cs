@@ -7,6 +7,7 @@ using Gandalan.IDAS.Client.Contracts.Contracts;
 using Gandalan.IDAS.Logging;
 using Gandalan.IDAS.WebApi.DTO;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Gandalan.IDAS.WebApi.Client.Settings;
 
@@ -20,18 +21,21 @@ public static class WebApiConfigurations
 
     public static void Initialize(Guid appToken, string stage = null, string settingsPath = null)
     {
+        _isInitialized = false;
+
         if (stage != null)
         {
-            _environments = new[] { stage };
+            _environments = [stage];
         }
         _settings = new Dictionary<string, IWebApiConfig>(StringComparer.OrdinalIgnoreCase);
         _settingsPath = settingsPath ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Gandalan");
         _appTokenString = appToken.ToString().Trim('{', '}');
 
         setupEnvironmentAsync(appToken).Wait();
-#if DEBUG
-        setupLocalEnvironment(appToken);
-#endif
+        if (string.Equals(stage, "local", StringComparison.OrdinalIgnoreCase))
+        {
+            setupLocalEnvironment(appToken);
+        }
 
         _isInitialized = true;
 
@@ -39,19 +43,21 @@ public static class WebApiConfigurations
 
     public static async Task InitializeAsync(Guid appToken, string stage = null, string settingsPath = null)
     {
+        _isInitialized = false;
 
         if (stage != null)
         {
-            _environments = new[] { stage };
+            _environments = [stage];
         }
         _settings = new Dictionary<string, IWebApiConfig>(StringComparer.OrdinalIgnoreCase);
         _settingsPath = settingsPath ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Gandalan");
         _appTokenString = appToken.ToString().Trim('{', '}');
 
         await setupEnvironmentAsync(appToken);
-#if DEBUG
-        setupLocalEnvironment(appToken);
-#endif
+        if (string.Equals(stage, "local", StringComparison.OrdinalIgnoreCase))
+        {
+            setupLocalEnvironment(appToken);
+        }
 
         _isInitialized = true;
     }
@@ -78,7 +84,7 @@ public static class WebApiConfigurations
             throw new InvalidOperationException("WebApiConfigurations not initialized - call WebApiConfigurations.InitializeAsync() first");
         }
 
-        return [.. _settings.Values];
+        return [.. _settings.Values.Distinct()];
     }
 
     public static void Save(IWebApiConfig settings)
@@ -115,37 +121,36 @@ public static class WebApiConfigurations
 
     private static void setupLocalEnvironment(Guid appToken)
     {
-        var localEnvPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Gandalan", "Local");
-
-        if (Directory.Exists(localEnvPath))
+        var file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Gandalan", "Local", "local.json");
+        var friendlyName = Path.GetFileNameWithoutExtension(file);
+        try
         {
-            var files = Directory.GetFiles(localEnvPath, "*.json");
-            foreach (var file in files.Where(fn => !fn.Contains("AuthToken_")))
+            if (!_settings.TryGetValue(friendlyName, out var localEnvironment))
             {
-                var friendlyName = Path.GetFileNameWithoutExtension(file);
-                try
-                {
-                    var localEnvironment = JsonConvert.DeserializeObject<WebApiSettings>(File.ReadAllText(file));
-
-                    if (localEnvironment != null)
-                    {
-                        localEnvironment.FriendlyName = friendlyName;
-                        localEnvironment.AppToken = appToken;
-
-                        if (string.IsNullOrEmpty(localEnvironment.IDASUrl))
-                        {
-                            localEnvironment.IDASUrl = localEnvironment.Url;
-                        }
-
-                        _settings.Add(friendlyName, localEnvironment);
-                        internalLoadSavedAuthToken(friendlyName, localEnvironment);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Logger.LogConsoleDebug($"Loading local env {friendlyName}: {ex}");
-                }
+                throw new InvalidOperationException("Der Connect-Hub hat keine Dev-Konfiguration geliefert.");
             }
+
+            var overrides = JObject.Parse(File.ReadAllText(file));
+            JsonConvert.PopulateObject(overrides.ToString(), localEnvironment);
+            localEnvironment.FriendlyName = friendlyName;
+            localEnvironment.AppToken = appToken;
+
+            // IDASUrl ist im Interface mit JsonIgnore markiert; lokale Endpunkte explizit uebernehmen.
+            var idasUrl = overrides.GetValue(nameof(WebApiSettings.IDASUrl), StringComparison.OrdinalIgnoreCase);
+            if (idasUrl != null)
+            {
+                localEnvironment.IDASUrl = idasUrl.ToObject<string>();
+            }
+            else if (overrides.GetValue(nameof(WebApiSettings.Url), StringComparison.OrdinalIgnoreCase) != null)
+            {
+                localEnvironment.IDASUrl = localEnvironment.Url;
+            }
+
+            internalLoadSavedAuthToken(friendlyName, localEnvironment);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException($"Die lokale Konfiguration '{file}' konnte nicht geladen werden: {ex.Message}", ex);
         }
     }
 
@@ -155,7 +160,8 @@ public static class WebApiConfigurations
 
         foreach (var env in _environments)
         {
-            var response = await hub.GetEndpointsAsync("2.1", env, "win");
+            var hubEnvironment = string.Equals(env, "local", StringComparison.OrdinalIgnoreCase) ? "dev" : env;
+            var response = await hub.GetEndpointsAsync("2.1", hubEnvironment, "win");
 
             IWebApiConfig environment = null;
 
@@ -214,7 +220,7 @@ public static class WebApiConfigurations
         {
             environment.IDASUrl = environment.Url;
         }
-        
+
     }
 
     private static SavedAuthToken internalLoadSavedAuthToken(string env)
