@@ -19,7 +19,7 @@ public class DataFileWebRoutinen : WebRoutinenBase
     public async Task<byte[]> GetFileAsync(string filename)
         => await GetDataAsync($"DataFile/?filename={Uri.EscapeDataString(filename)}");
 
-    public async Task<FileInfoDTO[]> GetFileListAsync(string directory = "/")
+    public virtual async Task<FileInfoDTO[]> GetFileListAsync(string directory = "/")
         => await GetAsync<FileInfoDTO[]>($"DataFile/?subdir={Uri.EscapeDataString(directory)}");
 
     public async Task SaveFileAsync(string fileName, byte[] data)
