@@ -28,6 +28,7 @@ public abstract class BelegBase
 
     #region Historie
 
+    [Obsolete("BelegExtensions.AddHistorie(beleg, db, …) aus Gandalan.IDAS.Data.IBOS3 verwenden, die Beleghistorie wird am Vorgang gespeichert.", true)]
     public abstract void AddHistorie(BelegHistorieBase eintrag);
 
     #endregion Historie
