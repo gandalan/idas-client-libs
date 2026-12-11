@@ -122,7 +122,7 @@ Gemeinsame Bausteine (Master-Stand m3, #653), ausgeliefert als **Svelte-Quellen*
 | Baustein | Zweck |
 | --- | --- |
 | `SidePanel`, `PanelPage` | Drawer fuer Erfassen/Bearbeiten (DesignGuide) |
-| `PageHeader` | Seitenkopf mit Titel, Meta, Aktionen, Filter; Kontext `PAGE_HEADER_WITHOUT_TITLE` fuer Reiter-Ansichten |
+| `PageHeader` | Seitenkopf mit Titel, Meta, Aktionen, Filter, optionalem Zurück-Pfeil (`onBack`, `backLabel`); Kontext `PAGE_HEADER_WITHOUT_TITLE` fuer Reiter-Ansichten |
 | `FilterBar`, `MultiSelect`, `Autocomplete` | Filterleiste (kompakt als Modal) und Auswahlfelder |
 | `DataTable`, `SortableTh`, `SortDialog`, `ActionBar` | Tabelle mit festem Kopf, Sortierung, Aktionsleiste darunter |
 | `Tabs` | Reiter ueber Hash-Routen, auch zweistufig |

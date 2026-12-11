@@ -1,13 +1,15 @@
 <script>
     /**
-     * Leiste UNTER einer Datentabelle: links ein kurzer Status zur Liste,
+     * Leiste UNTER einer Datentabelle: links der Status zur Liste (Zähler
+     * „32 Einträge" und Stand „Stand: …"),
      * rechts die Aktionen auf den Daten, darunter über die volle Breite ein
      * Zusatzbereich — die Meldung der letzten Aktion oder ein aufklappbarer
      * Nebenweg (Wareneingang ohne Bestellung).
      *
      * Warum unten und nicht in der Kopfkarte: die Kopfkarte beschreibt, WAS
-     * man sieht und woher es kommt (Titel, Zähler, Stand, Zeitraum,
-     * Aktualisieren, Einstellungen); gehandelt wird am Ende der Liste, dort wo
+     * man sieht und woher es kommt (Titel, Erklärung, Kontext wie der
+     * Zeitraum, globale Knöpfe wie Aktualisieren/Einstellungen); Zähler und
+     * Stand stehen links in dieser Leiste; gehandelt wird am Ende der Liste, dort wo
      * der Blick nach dem Durchsehen der Zeilen ankommt. Vorbild ist die
      * Direkteingabe, die das schon immer so hatte.
      *
