@@ -134,8 +134,28 @@ public class Logger : ILogger
             log += message;
         }
 
-        // Ausgeben in Logfile
-        if (_traceListener != null)
+        WriteToFile(log);
+
+        // Event-Abonnenten informieren und/oder Debug-Ausgabe
+        OnLogStringAdded?.Invoke(log);
+
+        // Debug-Console ausgeben
+        LogConsoleDebug(log);
+    }
+
+    /// <summary>
+    /// Writes a log entry to the log file. An <see cref="IOException"/> is only reported to the debug output
+    /// because file logging must never abort the caller.
+    /// </summary>
+    /// <param name="log">The formatted log entry.</param>
+    private void WriteToFile(string log)
+    {
+        if (_traceListener == null)
+        {
+            return;
+        }
+
+        try
         {
             lock (_lock)
             {
@@ -143,12 +163,10 @@ public class Logger : ILogger
                 _traceListener.Flush();
             }
         }
-
-        // Event-Abonnenten informieren und/oder Debug-Ausgabe
-        OnLogStringAdded?.Invoke(log);
-
-        // Debug-Console ausgeben
-        LogConsoleDebug(log);
+        catch (IOException ex)
+        {
+            LogConsoleDebug($"Logging in Datei nicht möglich: {ex}");
+        }
     }
 
     /// <summary>
