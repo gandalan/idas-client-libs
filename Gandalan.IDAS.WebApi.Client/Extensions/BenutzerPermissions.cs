@@ -39,6 +39,30 @@ public static class Permissions
     public const string C3DiffUse = "c3diff.use";
     public const string AuthServerUserAdmin = "AuthServer.UserAdmin";
     public const string P3Admin = "P3.Admin";
+
+    public const string AdminDiagnose = "admin.diagnose";
+    public const string AdminReset = "admin.reset";
+    public const string AdminPwSetzen = "admin.pwsetzen";
+    public const string AdminMandantDeaktivieren = "admin.mandantdeaktivieren";
+    public const string AdminMandantUmzug = "admin.mandantumzug";
+    public const string AdminGetAuthToken = "admin.getauthtoken";
+
+    public const string AnpassungenWrite = "AnpassungenSchreiben";
+    public const string AppBenutzerRead = "AppBenutzerLesen";
+    public const string AppBenutzerWrite = "AppBenutzerSchreiben";
+    public const string ArtikelRead = "ArtikelLesen";
+    public const string ArtikelWrite = "ArtikelSchreiben";
+    public const string FarbGruppenReadAll = "FarbGruppenUngefiltert";
+    public const string FarbdatenWrite = "FarbdatenSchreiben";
+    public const string MandantenAdmin = "MandantenAdmin";
+    public const string MaterialienWrite = "MaterialienSchreiben";
+    public const string RollenRead = "RollenLesen";
+    public const string RollenWrite = "RollenSchreiben";
+    public const string SkripteWrite = "SkripteSchreiben";
+    public const string UIDefinitionenWrite = "UIDefinitionenSchreiben";
+    public const string VariantenReadAll = "VariantenUngefiltert";
+    public const string VariantenWrite = "VariantenSchreiben";
+    public const string WarengruppenWrite = "WarengruppenSchreiben";
 }
 
 /// <summary>
