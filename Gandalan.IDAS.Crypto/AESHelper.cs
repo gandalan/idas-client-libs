@@ -127,19 +127,11 @@ public class AESHelper
         {
             using (var csDecrypt = new CryptoStream(msDecrypt, decryptor, CryptoStreamMode.Read))
             {
-                // Decrypted bytes will always be less then encrypted bytes, so len of encrypted data will be big enough for buffer.
-                var fromEncrypt = new byte[data.Length];
-                // Read as many bytes as possible.
-                var read = csDecrypt.Read(fromEncrypt, 0, fromEncrypt.Length);
-                if (read < fromEncrypt.Length)
+                using (var msClear = new MemoryStream())
                 {
-                    // Return a byte array of proper size.
-                    var clearBytes = new byte[read];
-                    Buffer.BlockCopy(fromEncrypt, 0, clearBytes, 0, read);
-                    return clearBytes;
+                    csDecrypt.CopyTo(msClear);
+                    return msClear.ToArray();
                 }
-
-                return fromEncrypt;
             }
         }
     }
